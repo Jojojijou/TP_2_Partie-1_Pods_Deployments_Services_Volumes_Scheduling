@@ -1,3 +1,4 @@
+# TP2 partie1 - Joseph DEBRAND compte rendu :
 ## Partie 0.1 :
 On crée le cluster à plusieurs noeuds comme ceci : 
 
@@ -6,8 +7,6 @@ On crée le cluster à plusieurs noeuds comme ceci :
 Puis on récupère les pods comme ceci : 
 
 ![](./screens/0_1_minikube_get_pod_system.png)
-
-
 
 J'identifie les différents pods kube-system comme ceci :
 * Le pod etcf-tp2 est la base etcd ou est stocké, notament l'état de chaque pod.
@@ -41,7 +40,6 @@ On génére les fichiers comme ceci
 * Après avoir recréé le pod de manière de impérative, la commande pour générer un fichier est en erreur :
 "Error from server (AlreadyExists): pods "web" already exists"
 * L'approche déclarative est recommandée en production car elle permet de mieux controller ces pods, car si les pods créés de manière impérative sont en échecs ils sont perdus car ils ne sont pas controllé par le replicaset.
-* .....
 
 ## Partie 2.1 :
 
@@ -82,7 +80,6 @@ Après avoir créé les pods avec la commande ```kubectl run <pod> --image=nginx
 
 
 * Les requetes 1 et 3 sont equality based, et les requetes 2 et 4 sont set-based
-* ...
 
 Puis on les supprime :
 ![](./screens/3.1_kubectl_delete_allpods_labels.png)
@@ -175,8 +172,6 @@ Et quand on le résoud, on nous renvoie ça :
 ![](./screens/5.2_resolv_fqdn_api.png)
 
 * Le fqdn complet de api est : "api.svc.cluster.local".
-* ....
-* ....
 
 ## Partie 5.3 :
 Le ping vers l'api n'est pas possible depuis le pod-test :
