@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: portal
+  labels:
+    app: portal
+
+spec: 
+  replicas: 2
+  
+  selector: 
+    matchLabels:
+      app: portal
+  
+  template:
+    metadata: 
+      labels:
+        app: portal
+
+    spec:
+      containers:
+        - name: nginx-container
+          image: nginx:1.27
+          ports:
+          - containerPort: 80

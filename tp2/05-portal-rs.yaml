@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nginx-pod
+  labels:
+    app: portal-rs
+
+spec: 
+  replicas: 3
+  
+  selector: 
+    matchLabels:
+      app: portal-rs
+  
+  template:
+    metadata: 
+      labels:
+        app: portal-rs
+
+    spec:
+      containers:
+        - name: nginx-container
+          image: nginx:1.27
+          ports:
+          - containerPort: 80

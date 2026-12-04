@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-sidecar
+  labels:
+    app: nginx
+
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      ports:
+          - containerPort: 80
+      volumeMounts:
+        - name: shared-volume
+          mountPath: /usr/share/nginx/html
+      
+
+    - name: writer
+      image: busybox:1.36
+      command: ["/bin/sh", "-c"]
+      args:
+        - "while true; do date >> /usr/share/nginx/html/index.html; sleep 5; done"
+      volumeMounts:
+        - name: shared-volume
+          mountPath: /usr/share/nginx/html
+
+  volumes:
+  - name: shared-volume
+    emptyDir: {}
